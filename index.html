@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>dsBridge Demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- dsbridge script -->
+    <script src="https://cdn.jsdelivr.net/npm/dsbridge/dist/dsbridge.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>dsBridge One Page Example</h2>
+
+<button onclick="callNative()">Call Native</button>
+<button onclick="openFile()">Open File Chooser</button>
+
+<input type="file" id="fileInput" style="display:none" />
+
+<div id="result"></div>
+
+<script>
+    // ===== Call Native Method =====
+    function callNative() {
+        dsBridge.call("helloNative", { message: "Hello from JS" }, function (response) {
+            document.getElementById("result").innerText =
+                "Response from Native: " + JSON.stringify(response);
+        });
+    }
+
+    // ===== Trigger File Input (akan memicu onShowFileChooser di Android) =====
+    function openFile() {
+        document.getElementById("fileInput").click();
+    }
+
+    // ===== Register method agar native bisa panggil JS =====
+    dsBridge.register("helloJS", function (data) {
+        document.getElementById("result").innerText =
+            "Called from Native: " + JSON.stringify(data);
+        return "JS received your message!";
+    });
+
+</script>
+
+</body>
+</html>
